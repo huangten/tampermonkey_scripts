@@ -7,7 +7,7 @@ export async function router() {
     if (document.getElementsByTagName("head")[0].getElementsByTagName('title')[0].innerText.trim().indexOf("SEHUATANG.ORG") > -1) {
         const enterBts = document.getElementsByClassName("enter-btn")
         for (let index = 0; index < enterBts.length; index++) {
-            if (enterBts[index].innerText.trim().indexOf("满18岁，请点此进入") > -1) {
+            if ((enterBts[index].innerText.trim().indexOf("满18岁，请点此进入") > -1) || (enterBts[index].innerText.indexOf('确认访问 / Continue') > -1)) {
                 enterBts[index].click();
                 break;
             }

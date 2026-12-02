@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name       色花堂 增强
 // @namespace  https://tampermonkey.net/
-// @version    2026-10-30.20:42:24
+// @version    2026-12-02.21:09:06
 // @author     YourName
 // @icon       https://www.google.com/s2/favicons?sz=64&domain=sehuatang.org
 // @match      https://*.sehuatang.org/*
@@ -1135,7 +1135,7 @@
 	async function router() {
 		if (document.getElementsByTagName("head")[0].getElementsByTagName("title")[0].innerText.trim().indexOf("SEHUATANG.ORG") > -1) {
 			const enterBts = document.getElementsByClassName("enter-btn");
-			for (let index = 0; index < enterBts.length; index++) if (enterBts[index].innerText.trim().indexOf("满18岁，请点此进入") > -1) {
+			for (let index = 0; index < enterBts.length; index++) if (enterBts[index].innerText.trim().indexOf("满18岁，请点此进入") > -1 || enterBts[index].innerText.indexOf("确认访问 / Continue") > -1) {
 				enterBts[index].click();
 				break;
 			}
